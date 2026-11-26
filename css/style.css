@@ -463,3 +463,142 @@ main {
     background-color: var(--wine);
     color: #fff;
 }
+
+/* ==========================================
+   КОНЦЕПТ ГЕРОИНИ
+   ========================================== */
+.character-concept 
+.concept-text {
+    text-align: left; 
+    margin-bottom: 20px;
+}
+
+.concept-text p {
+    margin-bottom: 10px;
+}
+
+.character-concept 
+.concept-image {
+    width: 100%;              /* Растягиваем на всю ширину контента */
+    max-width: 100%;          /* Разрешаем картинке быть максимально широкой */
+    height: auto;
+    border-radius: 12px;      /* Оставляем закругленные края */
+    box-shadow: 0 4px 12px rgba(123, 30, 43, 0.15); /* Легкая тень */
+    display: block;
+    margin: 0 auto;           
+}
+
+/* ==========================================
+   ГАЛЕРЕЯ ПЕРСОНАЖЕЙ
+   ========================================== */
+.character-gallery {
+    margin-top: 30px;
+    background: transparent; /* Убираем фон */
+    padding: 0;
+    border: none;
+}
+.character-gallery .gallery-grid {
+    display: grid;
+    /* Сетка для фото персонажей */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.gallery-item {
+    margin: 0;
+    text-align: center; /* Выравниваем подпись по центру */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;          /* Сохраняем оригинальные пропорции */
+    border-radius: 12px;   /* Закругляем углы у самих фото */
+    display: block;
+    margin-bottom: 8px;    /* Отступ от фото до подписи */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкий эффект при наведении только на само фото */
+.gallery-item img:hover {
+    transform: scale(1.03); /* Чуть-чуть увеличивается */
+    box-shadow: 0 6px 16px rgba(123, 30, 43, 0.25);
+}
+
+.gallery-item figcaption {
+    color: var(--wine-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* ==========================================
+   АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ
+   ========================================== */
+@media (max-width: 768px) {
+    /* На телефоне галерея может выстраиваться в одну или две колонки 
+       в зависимости от размера экрана */
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    
+    .character-concept,
+    .character-gallery {
+        padding: 15px; /* Уменьшаем отступы внутри блоков на телефонах */
+    }
+}
+
+/* Стили для блока с архетипом */
+.concept-archetype {
+    margin-top: 20px;          
+    padding: 15px 20px;        
+    background-color: #fdf6f0; 
+    border-left: 4px solid var(--wine); 
+    border-radius: 0 8px 8px 0; 
+    text-align: left;          
+}
+
+.concept-archetype p {
+    margin: 0 0 10px 0;        /* Отступ снизу от слова "Архетип" */
+    color: var(--text);        
+}
+
+.concept-archetype strong {
+    color: var(--wine-dark);   
+}
+
+/* Стили для самого списка */
+.archetype-list {
+    margin: 0;
+    padding-left: 20px;        /* Отступ для маркеров */
+    list-style-type: disc;     /* Стандартные круглые маркеры */
+}
+
+.archetype-list li {
+    margin-bottom: 8px;        /* Расстояние между пунктами списка */
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.archetype-list li::marker {
+    color: var(--wine);        /* Делаем маркеры (точки) бордовыми, в тон сайта */
+    font-size: 1.1em;          /* Чуть увеличиваем маркеры для красоты */
+}
+
+.archetype-list li:last-child {
+    margin-bottom: 0;          /* Убираем отступ у последнего пункта */
+}
+
+.character-concept h3,
+.character-gallery h3 {
+    /* ... ваши текущие стили (цвет, размер, отступы) ... */
+    
+    /* ДОБАВЛЯЕМ ЭТИ СТРОКИ: */
+    border-top: 1px solid #e6d5d8; /* Цвет полоски (светло-розовый/серый) */
+    padding-top: 30px;             /* Отступ от полоски до текста заголовка */
+    margin-top: 40px;              /* Отступ от предыдущего блока до полоски */
+}
+
+.bottom-return .back-link:hover {
+    background-color: var(--wine);
+    color: #fff;
+}
