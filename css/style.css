@@ -489,39 +489,38 @@ main {
 }
 
 /* ==========================================
-   ГАЛЕРЕЯ ПЕРСОНАЖЕЙ
+   ГАЛЕРЕЯ ПЕРСОНАЖЕЙ (Pinterest-стиль)
    ========================================== */
-.character-gallery {
-    margin-top: 30px;
-    background: transparent; /* Убираем фон */
-    padding: 0;
-    border: none;
-}
 .character-gallery .gallery-grid {
-    display: grid;
-    /* Сетка для фото персонажей */
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
-    gap: 20px;
+    /* Создаем 3 колонки на ПК */
+    column-count: 3; 
+    column-gap: 20px; /* Отступ между колонками */
     margin-top: 15px;
 }
 
 .gallery-item {
-    margin: 0;
-    text-align: center; /* Выравниваем подпись по центру */
+    /* Запрещаем картинке разрываться между колонками */
+    break-inside: avoid; 
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    
+    margin: 0 0 20px 0; /* Отступ снизу между картинками */
+    display: block;     /* Убираем flex/grid свойства, чтобы колонки работали корректно */
+    text-align: center;
 }
 
 .gallery-item img {
-    width: 100%;
-    height: auto;          /* Сохраняем оригинальные пропорции */
-    border-radius: 12px;   /* Закругляем углы у самих фото */
+    width: 100%;          /* Картинка занимает всю ширину колонки */
+    height: auto;         /* Высота подстраивается под пропорции фото */
+    border-radius: 12px;  /* Скругляем углы */
     display: block;
-    margin-bottom: 8px;    /* Отступ от фото до подписи */
+    margin-bottom: 8px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Легкий эффект при наведении только на само фото */
+/* Эффект при наведении */
 .gallery-item img:hover {
-    transform: scale(1.03); /* Чуть-чуть увеличивается */
+    transform: scale(1.03);
     box-shadow: 0 6px 16px rgba(123, 30, 43, 0.25);
 }
 
@@ -535,16 +534,17 @@ main {
    АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ
    ========================================== */
 @media (max-width: 768px) {
-    /* На телефоне галерея может выстраиваться в одну или две колонки 
-       в зависимости от размера экрана */
-    .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    /* На телефонах делаем 2 колонки */
+    .character-gallery .gallery-grid {
+        column-count: 2; 
+        column-gap: 12px;
     }
     
-    .character-concept,
-    .character-gallery {
-        padding: 15px; /* Уменьшаем отступы внутри блоков на телефонах */
+    .gallery-item {
+        margin-bottom: 12px;
     }
+    
+    /* ... остальные ваши стили для телефона ... */
 }
 
 /* Стили для блока с архетипом */
@@ -596,9 +596,4 @@ main {
     border-top: 1px solid #e6d5d8; /* Цвет полоски (светло-розовый/серый) */
     padding-top: 30px;             /* Отступ от полоски до текста заголовка */
     margin-top: 40px;              /* Отступ от предыдущего блока до полоски */
-}
-
-.bottom-return .back-link:hover {
-    background-color: var(--wine);
-    color: #fff;
 }
